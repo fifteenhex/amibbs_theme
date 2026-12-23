@@ -1,0 +1,36 @@
+{%- assign bbs = site.amibbs -%}
+<!DOCTYPE html>
+<html lang="{{ site.lang | default: 'en' }}">
+<head>
+{%- include amibbs/head.html -%}
+</head>
+<body class="amibbs{% unless bbs.crt == false %} crt{% endunless %}">
+<div class="bbs-screen">
+{%- include amibbs/statusbar.html -%}
+<div class="copper" aria-hidden="true"></div>
+<header class="bbs-header">
+<a class="bbs-logo-link" href="{{ '/' | relative_url }}"><pre class="bbs-logo" aria-label="{{ site.title | escape }}">{% include amibbs/logo.txt %}</pre></a>
+{%- if site.description %}
+<p class="bbs-tagline"><span class="hi">-=[</span> {{ site.description | escape }} <span class="hi">]=-</span></p>
+{%- endif %}
+</header>
+<div class="copper" aria-hidden="true"></div>
+{%- include amibbs/menu.html -%}
+<main class="bbs-main">
+{{ content }}
+</main>
+{%- include amibbs/footer.html -%}
+</div>
+{%- unless bbs.goodbye == false %}
+<div class="bbs-nocarrier" id="nocarrier" hidden>
+<pre>+++
+ATH0
+OK
+
+NO CARRIER</pre>
+<p class="dim">press any key to redial</p>
+</div>
+{%- endunless %}
+<script src="{{ '/assets/js/amibbs.js' | relative_url }}" defer></script>
+</body>
+</html>

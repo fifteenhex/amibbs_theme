@@ -1,0 +1,7 @@
+{%- assign bbs = site.amibbs -%}
+<div class="bbs-status" role="status">
+<span>Node <span class="hi">{{ bbs.node | default: 1 }}</span></span>
+<span>{{ bbs.baud | default: 14400 }} BPS</span>
+<span>SysOp: <span class="hi">{{ bbs.sysop | default: site.author | default: "unknown" | escape }}</span></span>
+<span class="bbs-online">Online: <span class="hi" id="bbs-timer">00:00</span></span>
+</div>

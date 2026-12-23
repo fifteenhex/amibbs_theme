@@ -1,0 +1,9 @@
+---
+layout: default
+---
+<article class="bbs-box">
+{%- if page.title %}
+<h1 class="bbs-box-title">{{ page.title | escape }}</h1>
+{%- endif %}
+{{ content }}
+</article>

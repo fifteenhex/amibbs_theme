@@ -1,0 +1,28 @@
+---
+layout: default
+---
+<section class="bbs-box">
+{%- if page.title %}
+<h1 class="bbs-box-title">{{ page.title | escape }}</h1>
+{%- endif %}
+{{ content }}
+</section>
+{%- if site.posts.size > 0 %}
+<section class="bbs-box bbs-files">
+<h2 class="bbs-box-title">{{ site.amibbs.file_area | default: "File Area" | escape }}</h2>
+<table>
+<thead><tr><th>#</th><th>Filename</th><th>Bytes</th><th>Date</th><th>Description</th></tr></thead>
+<tbody>
+{%- for post in site.posts %}
+<tr>
+<td class="num">{{ forloop.index }}</td>
+<td><a href="{{ post.url | relative_url }}">{{ post.slug | default: post.title | slugify | truncate: 16, "" | upcase }}</a></td>
+<td class="num">{{ post.content | size }}</td>
+<td>{{ post.date | date: "%m-%d-%y" }}</td>
+<td>{{ post.title | escape }}</td>
+</tr>
+{%- endfor %}
+</tbody>
+</table>
+</section>
+{%- endif %}

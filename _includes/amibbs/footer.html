@@ -1,0 +1,8 @@
+{%- assign bbs = site.amibbs -%}
+<footer class="bbs-footer">
+<div class="copper" aria-hidden="true"></div>
+{%- if bbs.scrolltext %}
+<div class="bbs-scroller" aria-hidden="true"><span>{{ bbs.scrolltext | escape }}</span></div>
+{%- endif %}
+<p>{{ bbs.footer | default: site.title | escape }} <span class="dim">::</span> Running <span class="hi">{{ bbs.software | default: "/X 5.0" | escape }}</span><span class="cursor" aria-hidden="true">_</span></p>
+</footer>

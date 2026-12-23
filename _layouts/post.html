@@ -1,0 +1,8 @@
+---
+layout: default
+---
+<article class="bbs-box">
+<h1 class="bbs-box-title">{{ page.title | escape }}</h1>
+<p class="bbs-meta">Posted {{ page.date | date: "%d-%b-%y" | upcase }}{% if page.author %} by <span class="hi">{{ page.author | escape }}</span>{% endif %}</p>
+{{ content }}
+</article>

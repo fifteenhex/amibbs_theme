@@ -1,0 +1,13 @@
+{%- assign menu = site.amibbs.menu -%}
+<nav class="bbs-menu" aria-label="Main menu">
+{%- if menu %}
+{%- for item in menu %}
+<a href="{{ item.url | relative_url }}"{% if item.key %} data-key="{{ item.key | downcase }}"{% endif %}{% if page.url == item.url %} aria-current="page"{% endif %}>{% if item.key %}<span class="key">[{{ item.key | upcase }}]</span> {% endif %}{{ item.title | escape }}</a>
+{%- endfor %}
+{%- else %}
+<a href="{{ '/' | relative_url }}" data-key="m"{% if page.url == '/' %} aria-current="page"{% endif %}><span class="key">[M]</span> Main Menu</a>
+{%- endif %}
+{%- unless site.amibbs.goodbye == false %}
+<a href="#nocarrier" data-key="g" data-goodbye><span class="key">[G]</span> Goodbye</a>
+{%- endunless %}
+</nav>
