@@ -89,6 +89,39 @@ body {
 .bbs-logo .c2 { color: var(--white); }
 .bbs-logo .c3 { color: var(--magenta); }
 .bbs-logo .c4 { color: var(--yellow); }
+
+/* the logo shines: a band of light sweeps across it now and then.
+   color-dodge leaves black alone, so only the letters light up. */
+.bbs-logo { position: relative; }
+.bbs-logo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  mix-blend-mode: color-dodge;
+  background: linear-gradient(100deg,
+    transparent 40%, rgba(255, 255, 255, 0.85) 50%, transparent 60%);
+  background-size: 300% 100%;
+  background-repeat: no-repeat;
+  animation: shine 7s ease-in-out infinite;
+}
+@keyframes shine {
+  0%       { background-position: 100% 0; }
+  40%, 100% { background-position: 0 0; }
+}
+.twinkle { animation: twinkle 4s ease-in-out infinite; }
+@keyframes twinkle {
+  0%, 100% { color: var(--grey); }
+  45%      { color: var(--white); text-shadow: 0 0 6px #fff; }
+  55%      { color: var(--cyan); }
+}
+
+/* the sixteen ANSI colours, for logos and ANSI art: a0..a7 are the
+   dark ones, a8..a15 the bright ones */
+.a0 { color: #000; }  .a1 { color: #a00; }  .a2 { color: #0a0; }  .a3 { color: #0aa; }
+.a4 { color: #00a; }  .a5 { color: #a0a; }  .a6 { color: #a50; }  .a7 { color: #aaa; }
+.a8 { color: #555; }  .a9 { color: #55f; }  .a10 { color: #5f5; } .a11 { color: #5ff; }
+.a12 { color: #f55; } .a13 { color: #f5f; } .a14 { color: #ff5; } .a15 { color: #fff; }
 .bbs-tagline { margin: 0.5em 0 0; color: var(--dcyan); }
 .bbs-tagline .hi { color: var(--magenta); }
 
@@ -218,7 +251,8 @@ tbody tr:nth-child(odd) { background: #000018; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .copper, .cursor, .bbs-scroller span { animation: none; }
+  .copper, .cursor, .bbs-scroller span, .twinkle { animation: none; }
+  .bbs-logo::after { display: none; }
   .bbs-scroller span { padding-left: 0; white-space: normal; }
 }
 

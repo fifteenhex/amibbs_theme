@@ -66,9 +66,22 @@ link, as on the BBS.
 
 Put your ASCII or ANSI art in `_includes/amibbs/logo.txt` in the site,
 which replaces the theme's. It goes inside a `<pre>`, so escape `<`, `>`
-and `&`, and wrap runs in `<span class="c1">` to `c4` (blue, white,
-magenta, yellow) to colour them. The logo is scaled to fit 80 columns on
-narrow screens; for a wider one, set the column count in your CSS:
+and `&`, and colour runs with `<span class="a0">` to `a15`, the sixteen
+ANSI colours (`a0`..`a7` dark, `a8`..`a15` bright). A `twinkle` span
+twinkles, and a band of light sweeps across the whole logo now and then.
+
+Draw the logo in plain characters, oldskool style (by hand, or start
+from figlet's `graffiti` font), and `tools/bbslogo.py` colours it: it
+shades the rows from white down to blue, escapes it, underlines it with
+a rule that fades out at both ends and signs it.
+
+```sh
+tools/bbslogo.py art.txt --sig iNT > _includes/amibbs/logo.txt
+tools/bbslogo.py art.txt --sig iNT --plain     # a look in the terminal
+```
+
+The logo is scaled to fit 80 columns on narrow screens; for a wider one,
+set the column count in your CSS:
 
 ```css
 .bbs-logo { --logo-cols: 96; }
