@@ -1,8 +1,10 @@
 ---
 layout: default
 ---
+{%- comment -%} A page that opens with its own heading already shows its title (on GitHub Pages, jekyll-titles-from-headings takes page.title from that heading). {%- endcomment -%}
+{%- assign own_h1 = content | strip | slice: 0, 3 -%}
 <article class="bbs-box">
-{%- if page.title %}
+{%- if page.title and own_h1 != "<h1" %}
 <h1 class="bbs-box-title">{{ page.title | escape }}</h1>
 {%- endif %}
 {{ content }}
